@@ -1292,16 +1292,16 @@ function VideoColumn({
       {/* Heading */}
       <div
         style={{
-          background: T.charcoal,
+          background: "transparent",
           border: `2px solid ${T.orange}`,
           fontFamily: BARLOW,
           fontWeight: 800,
           fontSize: 17,
-          color: T.white,
+          color: T.orange,
           letterSpacing: "1px",
           textTransform: "uppercase",
           textAlign: "center",
-          padding: "16px 12px",
+          padding: "12px 12px",
           borderRadius: 6,
           marginBottom: 8,
         }}
@@ -1352,7 +1352,7 @@ function PlaylistButton({ label, filled, onPlay, isMobile }: { label: string; fi
         fontSize: isMobile ? 13 : 14,
         letterSpacing: "2px",
         textTransform: "uppercase",
-        padding: isMobile ? "12px 20px" : "14px 40px",
+        padding: isMobile ? "12px 20px" : "14px 30px",
         borderRadius:6,
         cursor: "pointer",
         transition: "background 0.15s, color 0.15s",
@@ -1421,7 +1421,7 @@ function MechanicsContent({ isMobile }: { isMobile: boolean }) {
           paddingBottom: 8,
         }}
       >
-        <PlaylistButton label="▶ WATCH MECHANICS PLAYLIST" filled={true} onPlay={() => setActiveVideo("https://youtu.be/GJKj5KOzSl0")} isMobile={isMobile} />
+        <PlaylistButton label="▶ WATCH MECHANICS PLAYLIST" filled={false} onPlay={() => setActiveVideo("https://youtu.be/GJKj5KOzSl0")} isMobile={isMobile} />
         <PlaylistButton label="▶ WATCH GUESSING PLAYLIST" filled={false} onPlay={() => setActiveVideo("https://youtu.be/tqDVuO6uUoo")} isMobile={isMobile} />
       </div>
     </div>
@@ -1583,7 +1583,7 @@ function ProtocolCard({
       <div
         style={{
           border: `2px solid ${T.orange}`,
-          background: T.white,
+          background:"transparent",
           fontFamily: BARLOW,
           fontWeight: 800,
           fontSize: 15,
@@ -1746,16 +1746,16 @@ function DutiesContent({ isMobile }: { isMobile: boolean }) {
             {/* Column heading */}
             <div
               style={{
-                background: T.charcoal,
+                background: "transparent",
                 border: `2px solid ${T.orange}`,
                 fontFamily: BARLOW,
                 fontWeight: 800,
                 fontSize: 17,
-                color: T.white,
+                color: T.orange,
                 letterSpacing: "1px",
                 textTransform: "uppercase",
                 textAlign: "center",
-                padding: "16px 12px",
+                padding: "12px 12px",
                 marginBottom: 8,
                 borderRadius: 6,
               }}
@@ -2043,7 +2043,7 @@ function ExerciseCard({
       <div
         style={{
           border: `2px solid ${T.orange}`,
-          background: T.white,
+          background:"transparent",
           fontFamily: BARLOW,
           fontWeight: 800,
           fontSize: 15,
