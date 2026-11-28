@@ -673,10 +673,10 @@ function MatchdayBtn({ label, onClick }: { label: string; onClick: () => void })
       onClick={onClick}
       style={{
             background: h.on ? TV.orange : "transparent",
-            border: `1px solid ${TV.orange}`,
+            border: `2px solid ${TV.orange}`,
             color: h.on ? TV.white : TV.orange,
         fontFamily: BARLOW,
-        fontWeight: 600,
+        fontWeight: 700,
         fontSize: 14,
         letterSpacing: "1.5px",
         borderRadius: 3,
@@ -728,7 +728,7 @@ function ToughCallsContent() {
           ))}
         </div>
         {/* Matchday grid */}
-        <div style={{ flex: 1, padding: "28px 36px" }}>
+        <div style={{ flex: 1, padding: "28px 36px",}}>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
             {matchdays.map((m, i) => (
               <MatchdayBtn
