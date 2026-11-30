@@ -1041,8 +1041,21 @@ const RULEBOOKS_DATA: Record<RulebookSubTab, { title: string; link: string }[]> 
 
 
 function RulebooksContent({ isMobile }: { isMobile?: boolean }) {
-  const [subTab, setSubTab] = useState<RulebookSubTab>("RULES");
+  const [searchParams] = useSearchParams();
+  const subParam = searchParams.get("subtab") || searchParams.get("sub");
+  const [subTab, setSubTab] = useState<RulebookSubTab>(() => {
+    if (subParam && RULEBOOK_SUBTABS.includes(subParam.toUpperCase() as RulebookSubTab)) {
+      return subParam.toUpperCase() as RulebookSubTab;
+    }
+    return "RULES";
+  });
   const items = RULEBOOKS_DATA[subTab] ?? [];
+
+  useEffect(() => {
+    if (subParam && RULEBOOK_SUBTABS.includes(subParam.toUpperCase() as RulebookSubTab)) {
+      setSubTab(subParam.toUpperCase() as RulebookSubTab);
+    }
+  }, [subParam]);
 
   return (
     <div>

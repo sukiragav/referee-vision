@@ -641,9 +641,22 @@ function DrillGrid({
 }
 
 function DrillsContent({ isMobile, isTablet }: { isMobile: boolean; isTablet: boolean }) {
-  const [activeSubTab, setActiveSubTab] = useState<DrillsSubTab>("MINI");
+  const [searchParams] = useSearchParams();
+  const subParam = searchParams.get("subtab") || searchParams.get("sub");
+  const [activeSubTab, setActiveSubTab] = useState<DrillsSubTab>(() => {
+    if (subParam && DRILLS_SUBTABS.includes(subParam.toUpperCase() as DrillsSubTab)) {
+      return subParam.toUpperCase() as DrillsSubTab;
+    }
+    return "MINI";
+  });
   const [activeVideo, setActiveVideo] = useState<{ src: string; title: string; isMp4: boolean } | null>(null);
   const cols = isMobile ? 4 : isTablet ? 6 : 8;
+
+  useEffect(() => {
+    if (subParam && DRILLS_SUBTABS.includes(subParam.toUpperCase() as DrillsSubTab)) {
+      setActiveSubTab(subParam.toUpperCase() as DrillsSubTab);
+    }
+  }, [subParam]);
 
   const miniDrills: Record<number, { youtubeUrl: string; title: string; thumbnailUrl?: string }> = {
     0: {
@@ -1799,8 +1812,21 @@ function FibaEuropeRow({
 }
 
 function FibaEuropeContent({ isMobile }: { isMobile: boolean }) {
-  const [activeSubTab, setActiveSubTab] = useState<FibaEuropeSubTab>("GENERAL");
+  const [searchParams] = useSearchParams();
+  const subParam = searchParams.get("subtab") || searchParams.get("sub");
+  const [activeSubTab, setActiveSubTab] = useState<FibaEuropeSubTab>(() => {
+    if (subParam && FIBA_EUROPE_SUBTABS.includes(subParam.toUpperCase() as FibaEuropeSubTab)) {
+      return subParam.toUpperCase() as FibaEuropeSubTab;
+    }
+    return "GENERAL";
+  });
   const [activeVideo, setActiveVideo] = useState<{ src: string; title: string; isMp4: boolean } | null>(null);
+
+  useEffect(() => {
+    if (subParam && FIBA_EUROPE_SUBTABS.includes(subParam.toUpperCase() as FibaEuropeSubTab)) {
+      setActiveSubTab(subParam.toUpperCase() as FibaEuropeSubTab);
+    }
+  }, [subParam]);
 
   return (
     <div>
@@ -2097,8 +2123,21 @@ function VideoModal({
 }
 
 function WabcContent({ isMobile }: { isMobile: boolean }) {
-  const [activeSubTab, setActiveSubTab] = useState<WabcSubTab>("GENERAL");
+  const [searchParams] = useSearchParams();
+  const subParam = searchParams.get("subtab") || searchParams.get("sub");
+  const [activeSubTab, setActiveSubTab] = useState<WabcSubTab>(() => {
+    if (subParam && WABC_SUBTABS.includes(subParam.toUpperCase() as WabcSubTab)) {
+      return subParam.toUpperCase() as WabcSubTab;
+    }
+    return "GENERAL";
+  });
   const [activeVideo, setActiveVideo] = useState<{ src: string; title: string; isMp4: boolean } | null>(null);
+
+  useEffect(() => {
+    if (subParam && WABC_SUBTABS.includes(subParam.toUpperCase() as WabcSubTab)) {
+      setActiveSubTab(subParam.toUpperCase() as WabcSubTab);
+    }
+  }, [subParam]);
 
   const items = WABC_DATA[activeSubTab as keyof typeof WABC_DATA] || [];
 

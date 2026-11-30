@@ -102,6 +102,26 @@ const DOCUMENT_LABELS: Record<string, string> = {
   'ref-training-warmup': 'IMPROVE YOUR GAME WARMUP & STRETCHING (Version 2.0)',
   'ref-training-jetlag': 'IMPROVE YOUR JET LAG (Version 2.0)',
   'ref-training-sleep': 'PHYSICAL TRAINING, NUTRITION AND SLEEP DURING SELF-QUARANTINE',
+  'coach-manual-basketball': 'WABC COACHES MANUAL - BASKETBALL',
+  'coach-manual-mini': 'WABC COACHES MANUAL - MINI BASKETBALL',
+  'coach-manual-level1': 'WABC COACHES MANUAL - LEVEL I',
+  'coach-manual-level2': 'WABC COACHES MANUAL - LEVEL 2',
+  'coach-manual-level3': 'WABC COACHES MANUAL - LEVEL 3',
+  'coach-facilitator-handbook': 'WABC FACILITATOR HANDBOOK',
+  'coach-workbook': 'WABC COACH WORKBOOK',
+  'coach-activities-book': 'WABC ACTIVITIES BOOK',
+  'coach-practice-plans': 'WABC PRACTICE PLANS',
+  'coach-3x3-players-guide': 'WABC 3X3 - PLAYERS GUIDE',
+  'coach-book-young-players': 'BASKETBALL FOR YOUNG PLAYERS - GUIDELINES FOR COACHES',
+  'coach-book-educational-dev': 'THE ROLE OF BASKETBALL IN THE EDUCATIONAL DEVELOPMENT OF YOUNGSTERS',
+  'coach-book-planning-activities': 'PLANNING BASKETBALL ACTIVITIES',
+  'coach-book-organising-training': 'ORGANISING TRAINING SESSIONS',
+  'coach-book-coaching-strategies': 'COACHING STRATEGIES FOR TRAINING SESSIONS',
+  'coach-book-behaviour-games': "COACHES' BEHAVIOUR AT GAMES",
+  'coach-book-mini-basketball': 'MINI-BASKETBALL',
+  'coach-book-13-14-players': 'TRAINING SESSIONS WITH 13-14 YEAR-OLD PLAYERS',
+  'coach-book-15-18-players': 'COACHING 15-18 YEAR OLD PLAYERS',
+  'coach-book-fiba-assist-offense': 'FIBA ASSIST COACHES OFFENSE',
 };
 
 const normalizeSearchText = (value: string) =>
@@ -110,7 +130,10 @@ const normalizeSearchText = (value: string) =>
 let stopActiveHighlight: (() => void) | null = null;
 
 function resolveHighlightContainer(leaf: HTMLElement): HTMLElement {
-  // If element is already a badge or pill
+  // If element is already a badge or pill or wraps one directly
+  const badgeDescendant = leaf.querySelector<HTMLElement>('.section-badge-pill, .sub-section-badge-pill');
+  if (badgeDescendant) return badgeDescendant;
+
   if (
     leaf.classList.contains('section-badge-pill') ||
     leaf.classList.contains('sub-section-badge-pill')
@@ -168,6 +191,13 @@ function startSearchHighlight(item: SearchItem) {
   const expectedPath = targetUrl.pathname;
   const expectedTab = targetUrl.searchParams.get('tab');
   const expectedSubTab = targetUrl.searchParams.get('subtab') || targetUrl.searchParams.get('sub');
+
+  const isPageOrSectionHub =
+    item.badge === 'PAGE' ||
+    item.badge === 'HUB' ||
+    item.badge === 'SLIDES HUB' ||
+    item.id.startsWith('page-') ||
+    item.title.toLowerCase().includes('hub');
 
   const explicitLabel = DOCUMENT_LABELS[item.id];
   const cleanTitle = item.title
@@ -287,6 +317,16 @@ function startSearchHighlight(item: SearchItem) {
       // Skip empty or hidden elements
       if (el.offsetHeight === 0 && el.offsetWidth === 0) continue;
 
+      // Never match section-badge-pill if the user clicked a specific document or resource
+      if (
+        !isPageOrSectionHub &&
+        (el.classList.contains('section-badge-pill') ||
+          el.classList.contains('sub-section-badge-pill') ||
+          el.querySelector('.section-badge-pill, .sub-section-badge-pill'))
+      ) {
+        continue;
+      }
+
       const rawText = el.textContent || '';
       const text = normalizeSearchText(rawText);
       if (!text || text.length < 3) continue;
@@ -331,8 +371,8 @@ function startSearchHighlight(item: SearchItem) {
         }
       }
 
-      // 3. Fallback to tab/subtab target only if no specific element matched
-      if (bestScore === 0) {
+      // 3. Fallback to tab/subtab target only if item is explicitly a page or section hub
+      if (bestScore === 0 && isPageOrSectionHub) {
         for (const target of fallbackTargets) {
           let score = 0;
           if (text === target) {
@@ -466,16 +506,28 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       // 1. Direct full match (exact phrase match)
       if (allText.includes(cleanQuery)) return true;
 
-      // 2. Token match: all space-separated words must be present
-      const tokens = cleanQuery.split(/\s+/).filter(Boolean);
-      if (tokens.length > 1) {
-        return tokens.every((token) => allText.includes(token));
+      // 2. Token match: all alphanumeric words must be present
+      const tokens = cleanQuery.split(/[^a-z0-9]+/i).filter(Boolean);
+      if (tokens.length > 0) {
+        return tokens.every((token) => {
+          if (allText.includes(token)) return true;
+          // Flexible matching for numbers & roman numerals (level 1 <-> level i)
+          if (token === '1' && (allText.includes('level i') || allText.includes('level 1'))) return true;
+          if (token === 'i' && (allText.includes('level 1') || allText.includes('level i'))) return true;
+          if (token === '2' && (allText.includes('level ii') || allText.includes('level 2'))) return true;
+          if (token === 'ii' && (allText.includes('level 2') || allText.includes('level ii'))) return true;
+          if (token === '3' && (allText.includes('level iii') || allText.includes('level 3'))) return true;
+          if (token === 'iii' && (allText.includes('level 3') || allText.includes('level iii'))) return true;
+          return false;
+        });
       }
 
       return false;
     });
 
     if (!cleanQuery) return matches;
+
+    const tokens = cleanQuery.split(/[^a-z0-9]+/i).filter(Boolean);
 
     // Rank results: exact phrase in title > token match in title > keyword match
     return matches.sort((a, b) => {
@@ -499,6 +551,15 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       const bTitleIncludes = bTitle.includes(cleanQuery);
       if (aTitleIncludes && !bTitleIncludes) return -1;
       if (!aTitleIncludes && bTitleIncludes) return 1;
+
+      // Deprioritize generic PAGE badges when looking for specific resources
+      if (a.badge === 'PAGE' && b.badge !== 'PAGE') return 1;
+      if (a.badge !== 'PAGE' && b.badge === 'PAGE') return -1;
+
+      // Token match count in title
+      const aTokenHits = tokens.filter((t) => aTitle.includes(t)).length;
+      const bTokenHits = tokens.filter((t) => bTitle.includes(t)).length;
+      if (aTokenHits !== bTokenHits) return bTokenHits - aTokenHits;
 
       return 0;
     });
