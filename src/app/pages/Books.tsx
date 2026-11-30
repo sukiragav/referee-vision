@@ -131,17 +131,17 @@ const FIVE_ON_FIVE_DOCS = [
   {
     label: "JUNIOR & YOUTH BASKETBALL RULES (for TNBA)",
     version: "NBA",
-    link: "https://drive.google.com/file/d/1E5YSOcUShnYgSXAgKOPmS2gXu6YlgtsX/view",
+    link: "https://www.refereevision.com/Policy No.004.pdf",
   },
   {
     label: "SUB JUNIOR BASKETBALL RULES (for TNBA)",
     version: "TNBA",
-    link: "https://drive.google.com/file/d/1nRm109UwXZMc9Cr2sPkomq3zekT9nqzd/view",
+    link: "https://www.refereevision.com/Policy No.009-2023 - Sub Junior Rules.pdf",
   },
   {
     label: "SUB JUNIOR BASKETBALL RULES (for BFI)",
     version: "BFI",
-    link: "https://drive.google.com/file/d/1PqDSg5LFsbzehzDKcAYMs7nyXIUN52dC/view",
+    link: "https://www.refereevision.com/SUB-JUNIOR-RULES- BFI.pdf",
   },
   {
     label: "FIBA STATISTICIANS' MANUAL 2024",

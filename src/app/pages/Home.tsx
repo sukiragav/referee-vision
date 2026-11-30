@@ -318,10 +318,15 @@ export default function Home() {
                 </div>
               </div>
 
-              <p style={{ fontFamily: "'DM Sans', sans-serif", lineHeight: 1.8 }}
-                className="text-[16px] text-[#555555] mb-12">
-                Referee Vision is India's premier platform dedicated to basketball officiating excellence. We provide comprehensive resources for referees at all levels to enhance their skills, stay current with rule changes, and connect with the officiating community.
-              </p>
+                <p
+                  style={{ fontFamily: "'DM Sans', sans-serif", lineHeight: 1.8 }}
+                  className="text-[16px] text-[#555555] mb-12"
+                >
+                  Referee Vision is a dedicated online platform for basketball
+                  referees, providing FIBA basketball rules, official interpretations,
+                  referee manuals, training videos, webinars and educational resources
+                  to improve basketball officiating at every level.
+                </p>
 
               {/* Basketball SVG */}
               <div style={{ maxWidth: "300px", margin: "0 auto" }}>
