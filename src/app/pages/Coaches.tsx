@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "react-router";
-import { usePageSeo } from "../hooks/usePageSeo";
+import { usePageSeo } from "../../hooks/usePageSeo";
 
 // ─── Brand tokens ─────────────────────────────────────────────────────────────
 const T = {

@@ -6,7 +6,7 @@ import financePlanningImg from "../../imports/finance_planning.png";
 import budgetingImg from "../../imports/budgeting.png";
 import gamblingImg from "../../imports/gambling.png";
 import { renderWithOrdinals } from "../utils/renderWithOrdinals";
-import { usePageSeo } from "../hooks/usePageSeo";
+import { usePageSeo } from "../../hooks/usePageSeo";
 
 // ─── Brand tokens ─────────────────────────────────────────────────────────────
 const T = {

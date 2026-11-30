@@ -2,7 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "react-router";
 import { renderWithOrdinals } from "../utils/renderWithOrdinals";
-import { usePageSeo } from "../hooks/usePageSeo";
+import { usePageSeo } from "../../hooks/usePageSeo";
+
 const preGameTiming = "https://www.refereevision.com/tbloffl35.png";
 const arrivalDoc = "https://www.refereevision.com/common_arrival.jpg";
 const arrivalPhotoImg = "https://www.refereevision.com/tbloffl1.png";

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "react-router";
 import { renderWithOrdinals } from "../utils/renderWithOrdinals";
-import { usePageSeo } from "../hooks/usePageSeo";
+import { usePageSeo } from "../../hooks/usePageSeo";
 
 // ─── Design tokens (matches Videos.tsx T object) ────────────────────────────
 const TV = {
