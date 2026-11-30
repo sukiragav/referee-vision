@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "react-router";
 import { renderWithOrdinals } from "../utils/renderWithOrdinals";
+import { usePageSeo } from "../hooks/usePageSeo";
 
 // ─── Design tokens (matches Videos.tsx T object) ────────────────────────────
 const TV = {
@@ -1906,6 +1907,13 @@ function PlaceholderContent({ tab }: { tab: VaultTab }) {
 
 // ─── Main Vault page ──────────────────────────────────────────────────────────
 export default function Vault() {
+  usePageSeo({
+    title: "The Vault: Basketball Magazines, Archives & Rare Referee Resources | Referee Vision",
+    description:
+      "Browse the Referee Vision Vault—an archive of basketball magazines, historical officiating documents, and rare educational materials.",
+    canonical: "https://www.refereevision.com/vault",
+  });
+
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");
   const [activeTab, setActiveTab] = useState<VaultTab>(() => {

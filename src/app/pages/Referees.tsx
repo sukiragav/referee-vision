@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "react-router";
 import { renderWithOrdinals } from "../utils/renderWithOrdinals";
+import { usePageSeo } from "../hooks/usePageSeo";
 
 // ─── Brand tokens ─────────────────────────────────────────────────────────────
 const T = {
@@ -2831,7 +2832,15 @@ function PlaceholderContent({ tab }: { tab: Tab }) {
 }
 
 // ─── Root ─────────────────────────────────────────────────────────────────────
+
 export default function Referees() {
+  usePageSeo({
+    title: "Basketball Referee Mechanics, Fitness, Signals & FIBA Licensing | Referee Vision",
+    description:
+      "Master basketball officiating mechanics, protocols, signals, fitness tests, physical and mental training, FIBA licensing, and referee articles.",
+    canonical: "https://www.refereevision.com/referees",
+  });
+
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");
   const [activeTab, setActiveTab] = useState<Tab>(() => {
@@ -2935,9 +2944,30 @@ export default function Referees() {
               }}
               aria-label="Open menu"
             >
-              <span style={{ display: "block", width: 18, height: 2, background: T.orange }} />
-              <span style={{ display: "block", width: 18, height: 2, background: T.orange }} />
-              <span style={{ display: "block", width: 18, height: 2, background: T.orange }} />
+              <span
+                style={{
+                  display: "block",
+                  width: 18,
+                  height: 2,
+                  background: T.orange,
+                }}
+              />
+              <span
+                style={{
+                  display: "block",
+                  width: 18,
+                  height: 2,
+                  background: T.orange,
+                }}
+              />
+              <span
+                style={{
+                  display: "block",
+                  width: 18,
+                  height: 2,
+                  background: T.orange,
+                }}
+              />
             </button>
           </div>
         </div>
@@ -2995,7 +3025,6 @@ export default function Referees() {
     </div>
   );
 }
-
 function SignalsCard({
   label,
   sublabel,

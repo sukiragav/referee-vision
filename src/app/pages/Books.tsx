@@ -6,6 +6,7 @@ import financePlanningImg from "../../imports/finance_planning.png";
 import budgetingImg from "../../imports/budgeting.png";
 import gamblingImg from "../../imports/gambling.png";
 import { renderWithOrdinals } from "../utils/renderWithOrdinals";
+import { usePageSeo } from "../hooks/usePageSeo";
 
 // ─── Brand tokens ─────────────────────────────────────────────────────────────
 const T = {
@@ -1661,6 +1662,13 @@ function PlaceholderContent({ tab }: { tab: Tab }) {
 
 // ─── Root ─────────────────────────────────────────────────────────────────────
 export default function Books() {
+  usePageSeo({
+    title: "FIBA & BFI Basketball Rule Books, Manuals & Curriculum | Referee Vision",
+    description:
+      "Download official FIBA 5x5, 3x3, and Wheelchair basketball rule books, BFI regulations, Level 1–3 referee courses, scoresheets, and equipment manuals.",
+    canonical: "https://www.refereevision.com/books",
+  });
+
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");
   const [activeTab, setActiveTab] = useState<Tab>(() => {

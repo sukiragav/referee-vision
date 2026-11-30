@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "react-router";
 import { renderWithOrdinals } from "../utils/renderWithOrdinals";
+import { usePageSeo } from "../hooks/usePageSeo";
 const preGameTiming = "https://www.refereevision.com/tbloffl35.png";
 const arrivalDoc = "https://www.refereevision.com/common_arrival.jpg";
 const arrivalPhotoImg = "https://www.refereevision.com/tbloffl1.png";
@@ -8474,6 +8475,13 @@ function PlaceholderTabContent({ tab }: { tab: Tab }) {
 
 // ─── Root ─────────────────────────────────────────────────────────────────────
 export default function Videos() {
+  usePageSeo({
+    title: "Basketball Referee Rule Videos & Officiating Mechanics | Referee Vision",
+    description:
+      "Watch visual explanations of FIBA basketball rules, court mechanics, foul call breakdowns, and real game situation analyses for referees.",
+    canonical: "https://www.refereevision.com/videos",
+  });
+
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");
   const [activeTab, setActiveTab] = useState<Tab>(() => {
