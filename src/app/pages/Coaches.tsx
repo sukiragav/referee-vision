@@ -2347,12 +2347,6 @@ function PlaceholderContent({ tab }: { tab: Tab }) {
 
 // ─── Root ─────────────────────────────────────────────────────────────────────
 export default function Coaches() {
-  usePageSeo({
-    title: "Basketball Coaching Manuals, Drills & Rule Perspectives | Referee Vision",
-    description:
-      "Explore dedicated basketball coaching manuals, youth player drills, WABC and FIBA Europe resources, and officiating rule perspectives.",
-    canonical: "https://www.refereevision.com/coaches",
-  });
 
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");

@@ -923,12 +923,6 @@ function WebinarTabContent({ tab, isMobile, onOpenPopup }: { tab: Tab; isMobile:
 
 // ─── Root ─────────────────────────────────────────────────────────────────────
 export default function Webinars() {
-  usePageSeo({
-    title: "Basketball Referee Webinars & Expert Officiating Clinics | Referee Vision",
-    description:
-      "Join live webinars and watch recorded training clinics led by experienced FIBA and BFI referee instructors on rule updates and game management.",
-    canonical: "https://www.refereevision.com/webinars",
-  });
 
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");

@@ -8476,12 +8476,6 @@ function PlaceholderTabContent({ tab }: { tab: Tab }) {
 
 // ─── Root ─────────────────────────────────────────────────────────────────────
 export default function Videos() {
-  usePageSeo({
-    title: "Basketball Referee Rule Videos & Officiating Mechanics | Referee Vision",
-    description:
-      "Watch visual explanations of FIBA basketball rules, court mechanics, foul call breakdowns, and real game situation analyses for referees.",
-    canonical: "https://www.refereevision.com/videos",
-  });
 
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");

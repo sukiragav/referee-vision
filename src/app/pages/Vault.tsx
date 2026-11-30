@@ -1907,12 +1907,6 @@ function PlaceholderContent({ tab }: { tab: VaultTab }) {
 
 // ─── Main Vault page ──────────────────────────────────────────────────────────
 export default function Vault() {
-  usePageSeo({
-    title: "The Vault: Basketball Magazines, Archives & Rare Referee Resources | Referee Vision",
-    description:
-      "Browse the Referee Vision Vault—an archive of basketball magazines, historical officiating documents, and rare educational materials.",
-    canonical: "https://www.refereevision.com/vault",
-  });
 
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");

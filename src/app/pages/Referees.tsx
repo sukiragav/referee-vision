@@ -2834,12 +2834,6 @@ function PlaceholderContent({ tab }: { tab: Tab }) {
 // ─── Root ─────────────────────────────────────────────────────────────────────
 
 export default function Referees() {
-  usePageSeo({
-    title: "Basketball Referee Mechanics, Fitness, Signals & FIBA Licensing | Referee Vision",
-    description:
-      "Master basketball officiating mechanics, protocols, signals, fitness tests, physical and mental training, FIBA licensing, and referee articles.",
-    canonical: "https://www.refereevision.com/referees",
-  });
 
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");
