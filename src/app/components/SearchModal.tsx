@@ -39,13 +39,16 @@ const SUGGESTIONS = [
 ];
 
 
-// Map search-result IDs to the exact labels rendered in Books.tsx.
-// Other results fall back to matching their visible titles.
+// Map search-result IDs to the exact labels rendered on pages when titles differ.
 const DOCUMENT_LABELS: Record<string, string> = {
   'book-rule-changes': 'OFFICIAL BASKETBALL RULE CHANGES 2026',
+  'book-rule-changes-2026': 'OFFICIAL BASKETBALL RULE CHANGES 2026',
+  'book-rules': 'OFFICIAL BASKETBALL RULES 2026',
   'book-interpretations': 'OFFICIAL INTERPRETATIONS',
+  'book-interpretations-2026': 'OFFICIAL INTERPRETATIONS',
   'book-statisticians-manual': "FIBA STATISTICIANS' MANUAL",
   'book-table-officials-manual': "FIBA MANUAL FOR TABLE OFFICIALS",
+  'book-table-officials': "FIBA MANUAL FOR TABLE OFFICIALS",
   'pres-goaltending': 'GOALTENDING AND INTERFERENCE',
   'pres-shot-clock': 'SHOT CLOCK',
   'pres-8-seconds': '8 SECONDS',
@@ -60,6 +63,45 @@ const DOCUMENT_LABELS: Record<string, string> = {
   'pres-jumpball-apa': 'JUMP BALL AND ALTERNATING POSSESSION',
   'pres-correctable-errors': 'CORRECTABLE ERRORS',
   'pres-special-situations': 'SPECIAL SITUATIONS',
+  'ref-3po-national': '3PO (NATIONAL REFEREE)',
+  'ref-2po-national': '2PO (NATIONAL REFEREE)',
+  'ref-3po-advanced': '3PO ADVANCED',
+  'ref-3po-basic': '3PO BASIC',
+  'ref-iot': 'INDIVIDUAL OFFICIATING TECHNIQUES',
+  'ref-officiatingterminology': 'BASIC OFFICIATING TERMINOLOGY',
+  'book-commissioners-table': 'FIBA MANUAL FOR COMMISSIONERS - TABLE OFFICIALS WORK',
+  'book-irs-manual': 'IRS MANUAL',
+  'book-irs-communication': 'IRS - COMMUNICATION GUIDELINES FOR REFEREES',
+  'book-uniform-approval': 'FIBA UNIFORM APPROVAL GUIDELINES',
+  'book-uniforms-men': 'FIBA UNIFORMS & ACCESSORIES GUIDELINES - MEN',
+  'book-uniforms-women': 'FIBA UNIFORMS & ACCESSORIES GUIDELINES - WOMEN',
+  'book-scoresheet-5x5': '5X5 SCORESHEET',
+  'book-scoresheet-3x3': '3X3 SCORESHEET',
+  'book-scoresheet-3x3-mod': '3X3 SCORESHEET - MODIFIED',
+  'book-scoresheet-subjunior': 'SUB JUNIOR SCORESHEET (for TNBA)',
+  'book-scoresheet-youth': 'YOUTH & JUNIOR SCORESHEET (for TNBA)',
+  'book-equipment-detail': 'BASKETBALL EQUIPMENT',
+  'book-equipment-guide': 'FIBA APPROVED EQUIPMENT GUIDE',
+  'book-reg-book1': 'FIBA INTERNAL REGULATIONS: BOOK 1 - GENERAL PROVISIONS',
+  'book-reg-book2': 'FIBA INTERNAL REGULATIONS: BOOK 2 - COMPETITIONS',
+  'book-reg-book3': 'FIBA INTERNAL REGULATIONS: BOOK 3 - PLAYERS AND OFFICIALS',
+  'book-reg-concussion': 'FIBA CONCUSSION GUIDELINES 2026',
+  'book-reg-venue': 'FIBA VENUE RULES',
+  'book-reg-safeguarding': 'FIBA SAFEGUARDING POLICY',
+  'ref-fitness-basic-audio': 'FIBA BASIC FITNESS TEST (Audio)',
+  'ref-fitness-basic-video': 'FIBA BASIC FITNESS TEST (Video)',
+  'ref-fitness-yoyo-audio': 'FIBA YO YO ELITE FITNESS TEST (Audio)',
+  'ref-fitness-yoyo-video': 'FIBA YO YO ELITE FITNESS TEST SETUP GUIDELINES (Video)',
+  'ref-fitness-basic-v4': 'FIBA BASIC FITNESS TEST (Version 4.0)',
+  'ref-fitness-yoyo-v2': 'FIBA YO YO ELITE FITNESS TEST (Version 2.0 - June 2020)',
+  'ref-fitness-decoded': 'FIBA FITNESS TESTS - DECODED',
+  'ref-training-mobility': 'IMPROVE YOUR MOBILITY (June 2024)',
+  'ref-training-specific': 'IMPROVE YOUR SPECIFIC TRAINING (Version 1.0)',
+  'ref-training-manual': 'PHYSICAL TRAINING MANUAL (Version 5.0)',
+  'ref-training-demands': 'PHYSCIAL DEMANDS & PROFILE (Version 1.0)',
+  'ref-training-warmup': 'IMPROVE YOUR GAME WARMUP & STRETCHING (Version 2.0)',
+  'ref-training-jetlag': 'IMPROVE YOUR JET LAG (Version 2.0)',
+  'ref-training-sleep': 'PHYSICAL TRAINING, NUTRITION AND SLEEP DURING SELF-QUARANTINE',
 };
 
 const normalizeSearchText = (value: string) =>
@@ -67,26 +109,107 @@ const normalizeSearchText = (value: string) =>
 
 let stopActiveHighlight: (() => void) | null = null;
 
+function resolveHighlightContainer(leaf: HTMLElement): HTMLElement {
+  // If element is already a badge or pill
+  if (
+    leaf.classList.contains('section-badge-pill') ||
+    leaf.classList.contains('sub-section-badge-pill')
+  ) {
+    return leaf;
+  }
+
+  const badgeAncestor = leaf.closest<HTMLElement>('.section-badge-pill, .sub-section-badge-pill');
+  if (badgeAncestor) return badgeAncestor;
+
+  const cardAncestor = leaf.closest<HTMLElement>(
+    '.video-thumb-card, [class*="card"], [class*="Card"], [class*="quiz"], [class*="Quiz"]'
+  );
+  if (cardAncestor) return cardAncestor;
+
+  let curr: HTMLElement = leaf;
+  let candidate: HTMLElement = leaf;
+
+  for (let i = 0; i < 6 && curr.parentElement && curr.parentElement.tagName !== 'MAIN'; i++) {
+    curr = curr.parentElement;
+
+    const computed = window.getComputedStyle(curr);
+    const hasAction = Boolean(curr.querySelector('a, button'));
+
+    // Check if curr is a table or list row (DocRow, FitnessRow, WebinarRow, etc.)
+    if (
+      hasAction &&
+      (curr.style.borderBottom ||
+        computed.borderBottomWidth !== '0px' ||
+        computed.display === 'flex' ||
+        computed.display === 'grid')
+    ) {
+      if (curr.children.length >= 2 || !curr.parentElement || curr.parentElement.tagName === 'MAIN') {
+        return curr;
+      }
+      candidate = curr;
+    }
+
+    // Check if curr is a card inside a grid of cards
+    const parentComputed = curr.parentElement ? window.getComputedStyle(curr.parentElement) : null;
+    if (parentComputed && parentComputed.display === 'grid') {
+      if (hasAction || curr.offsetHeight > 40) {
+        return curr;
+      }
+    }
+  }
+
+  return candidate;
+}
+
 function startSearchHighlight(item: SearchItem) {
-
-   console.log("HIGHLIGHT FUNCTION CALLED:", item.id, item.title);
-
   stopActiveHighlight?.();
 
-  const expectedPath = new URL(item.path, window.location.origin).pathname;
+  const targetUrl = new URL(item.path, window.location.origin);
+  const expectedPath = targetUrl.pathname;
+  const expectedTab = targetUrl.searchParams.get('tab');
+  const expectedSubTab = targetUrl.searchParams.get('subtab') || targetUrl.searchParams.get('sub');
+
   const explicitLabel = DOCUMENT_LABELS[item.id];
-  const target = normalizeSearchText(explicitLabel || item.title);
-  const simplifiedTitle = normalizeSearchText(
-    item.title.replace(/\s*\([^)]*\)/g, '')
-      .replace(/\s+(presentation|slides|pdf|document|fiba)$/gi, '')
-  );
+  const cleanTitle = item.title
+    .replace(/\s*\([^)]*\)/g, ' ')
+    .replace(/\b(presentation|slides|pdf|document|manual|fiba|video|clips|hub)\b/gi, ' ')
+    .trim();
+
+  // Primary targets (the specific item title / label)
+  const primaryTargets = Array.from(
+    new Set(
+      [explicitLabel, item.title, cleanTitle]
+        .filter(Boolean)
+        .map(normalizeSearchText)
+        .filter((t) => t.length >= 4)
+    )
+  ).sort((a, b) => b.length - a.length);
+
+  // Keyword targets (specific query phrases)
+  const keywordTargets = Array.from(
+    new Set((item.keywords || []).map(normalizeSearchText).filter((t) => t.length >= 4))
+  ).sort((a, b) => b.length - a.length);
+
+  // Fallback targets (tab or subtab names when specific item title not in DOM)
+  const fallbackTargets = Array.from(
+    new Set([expectedSubTab, expectedTab].filter(Boolean).map(normalizeSearchText).filter((t) => t.length >= 4))
+  ).sort((a, b) => b.length - a.length);
 
   let stopped = false;
   let observer: MutationObserver | null = null;
   let interval: number | undefined;
   let timeout: number | undefined;
-  let highlightedRow: HTMLElement | null = null;
-  let previousStyles: { background: string; outline: string; borderRadius: string; scrollMarginTop: string } | null = null;
+  let autoDismissTimer: number | undefined;
+  let highlightedElement: HTMLElement | null = null;
+  let previousStyles: {
+    outline: string;
+    outlineOffset: string;
+    borderRadius: string;
+    background: string;
+    boxShadow: string;
+    scrollMarginTop: string;
+    transition: string;
+  } | null = null;
 
   const cleanup = () => {
     stopped = true;
@@ -97,69 +220,190 @@ function startSearchHighlight(item: SearchItem) {
 
   stopActiveHighlight = () => {
     cleanup();
-    if (highlightedRow && previousStyles) {
-      highlightedRow.style.background = previousStyles.background;
-      highlightedRow.style.outline = previousStyles.outline;
-      highlightedRow.style.borderRadius = previousStyles.borderRadius;
-      highlightedRow.style.scrollMarginTop = previousStyles.scrollMarginTop;
+    if (autoDismissTimer !== undefined) window.clearTimeout(autoDismissTimer);
+    if (highlightedElement && previousStyles) {
+      highlightedElement.classList.remove('search-highlight');
+      highlightedElement.style.outline = previousStyles.outline;
+      highlightedElement.style.outlineOffset = previousStyles.outlineOffset;
+      highlightedElement.style.borderRadius = previousStyles.borderRadius;
+      highlightedElement.style.background = previousStyles.background;
+      highlightedElement.style.boxShadow = previousStyles.boxShadow;
+      highlightedElement.style.scrollMarginTop = previousStyles.scrollMarginTop;
+      highlightedElement.style.transition = previousStyles.transition;
     }
+    highlightedElement = null;
+    previousStyles = null;
   };
 
   const tryHighlight = () => {
-    if (stopped || window.location.pathname !== expectedPath) return;
+    if (stopped) return;
 
-    // Search only rows containing a download link.
-    const links = document.querySelectorAll<HTMLAnchorElement>(
-      'a[href]'
+    // Wait until router has reached expected pathname
+    if (window.location.pathname !== expectedPath) return;
+
+    // If expected tab is present, wait until tab is active in search params
+    if (expectedTab) {
+      const curTab = new URLSearchParams(window.location.search).get('tab');
+      if (!curTab || curTab.toUpperCase() !== expectedTab.toUpperCase()) return;
+    }
+
+    // If expected subtab is present, wait until subtab is active in search params
+    if (expectedSubTab) {
+      const curSubTab =
+        new URLSearchParams(window.location.search).get('subtab') ||
+        new URLSearchParams(window.location.search).get('sub');
+      if (!curSubTab || curSubTab.toUpperCase() !== expectedSubTab.toUpperCase()) return;
+    }
+
+    // Helper: is element in excluded UI zones (navbars, modals, headers, sidebars)
+    const isExcluded = (el: HTMLElement) => {
+      return el.closest('header, nav, aside, [role="dialog"], .search-modal') !== null;
+    };
+
+    // 1. Direct match by id attribute if available (e.g. from SearchHighlight wrapper)
+    const directEl = document.querySelector<HTMLElement>(
+      `#search-${item.id}, [data-search-id="${item.id}"]`
     );
-
-    for (const link of links) {
-      // Find the document row containing this download link.
-      const row = link.parentElement;
-
-      if (!row) continue;
-
-      const rowText = normalizeSearchText(row.textContent || "");
-
-      if (!rowText) continue;
-
-      const matches =
-        rowText.includes(target) ||
-        (simplifiedTitle.length >= 6 &&
-          rowText.includes(simplifiedTitle));
-
-      if (!matches) continue;
-
-      console.log("FOUND DOCUMENT:", row.textContent);
-
-      highlightedRow = row;
-
-      previousStyles = {
-        background: row.style.background,
-        outline: row.style.outline,
-        borderRadius: row.style.borderRadius,
-        scrollMarginTop: row.style.scrollMarginTop,
-      };
-
-      row.style.background = "rgba(232, 101, 26, 0.20)";
-      row.style.outline = "3px solid #E8651A";
-      row.style.borderRadius = "8px";
-      row.style.scrollMarginTop = "120px";
-
-      row.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-
-      cleanup();
+    if (directEl && !isExcluded(directEl)) {
+      highlightTarget(directEl);
       return;
     }
+
+    // 2. Scan main content elements
+    const candidates = document.querySelectorAll<HTMLElement>(
+      'main *, article *, section *, .page-content *'
+    );
+
+    let bestElement: HTMLElement | null = null;
+    let bestScore = 0;
+    let shortestLen = Infinity;
+
+    for (const el of candidates) {
+      if (isExcluded(el)) continue;
+
+      // Skip large containers with many children to target specific rows/cards/text
+      if (el.children.length > 3) continue;
+
+      // Skip empty or hidden elements
+      if (el.offsetHeight === 0 && el.offsetWidth === 0) continue;
+
+      const rawText = el.textContent || '';
+      const text = normalizeSearchText(rawText);
+      if (!text || text.length < 3) continue;
+
+      // 1. Try matching primary targets (document title / explicit label)
+      for (const target of primaryTargets) {
+        let score = 0;
+        if (text === target) {
+          score = 1000 + target.length;
+        } else if (text.startsWith(target) || target.startsWith(text)) {
+          score = 800 + Math.min(text.length, target.length);
+        } else if (target.length >= 6 && text.includes(target)) {
+          score = 600 + target.length;
+        } else if (text.length >= 8 && target.includes(text)) {
+          score = 400 + text.length;
+        }
+
+        if (score > bestScore || (score === bestScore && score > 0 && text.length < shortestLen)) {
+          bestScore = score;
+          shortestLen = text.length;
+          bestElement = el;
+        }
+      }
+
+      // 2. If no strong primary match, try keyword targets
+      if (bestScore < 400) {
+        for (const target of keywordTargets) {
+          let score = 0;
+          if (text === target) {
+            score = 300 + target.length;
+          } else if (text.startsWith(target)) {
+            score = 250 + target.length;
+          } else if (target.length >= 6 && text.includes(target)) {
+            score = 200 + target.length;
+          }
+
+          if (score > bestScore || (score === bestScore && score > 0 && text.length < shortestLen)) {
+            bestScore = score;
+            shortestLen = text.length;
+            bestElement = el;
+          }
+        }
+      }
+
+      // 3. Fallback to tab/subtab target only if no specific element matched
+      if (bestScore === 0) {
+        for (const target of fallbackTargets) {
+          let score = 0;
+          if (text === target) {
+            score = 100 + target.length;
+          } else if (text.startsWith(target)) {
+            score = 80 + target.length;
+          }
+
+          if (score > bestScore || (score === bestScore && score > 0 && text.length < shortestLen)) {
+            bestScore = score;
+            shortestLen = text.length;
+            bestElement = el;
+          }
+        }
+      }
+    }
+
+    if (!bestElement || bestScore < 40) return;
+
+    // Resolve the best container (row, card, or badge)
+    const targetRow = resolveHighlightContainer(bestElement);
+    highlightTarget(targetRow);
   };
 
-  // React may render the new route/tab after navigate() returns.
+  const highlightTarget = (targetRow: HTMLElement) => {
+    highlightedElement = targetRow;
+
+    const isPill =
+      targetRow.classList.contains('section-badge-pill') ||
+      targetRow.classList.contains('sub-section-badge-pill') ||
+      targetRow.style.borderRadius === '30px' ||
+      window.getComputedStyle(targetRow).borderRadius === '30px';
+
+    const borderRadius = isPill ? '30px' : '8px';
+
+    previousStyles = {
+      outline: targetRow.style.outline,
+      outlineOffset: targetRow.style.outlineOffset,
+      borderRadius: targetRow.style.borderRadius,
+      background: targetRow.style.background,
+      boxShadow: targetRow.style.boxShadow,
+      scrollMarginTop: targetRow.style.scrollMarginTop,
+      transition: targetRow.style.transition,
+    };
+
+    targetRow.classList.add('search-highlight');
+    targetRow.style.outline = '3px solid #E8651A';
+    targetRow.style.outlineOffset = '4px';
+    targetRow.style.borderRadius = borderRadius;
+    targetRow.style.background = 'rgba(232, 101, 26, 0.20)';
+    targetRow.style.boxShadow = '0 0 25px rgba(232, 101, 26, 0.6)';
+    targetRow.style.scrollMarginTop = '140px';
+    targetRow.style.transition = 'all 0.3s ease';
+
+    targetRow.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center',
+    });
+
+    cleanup();
+
+    // Auto-remove highlight after 4.5 seconds
+    autoDismissTimer = window.setTimeout(() => {
+      stopActiveHighlight?.();
+    }, 4500);
+  };
+
+  // React renders the new route/tab after navigate() returns
   observer = new MutationObserver(tryHighlight);
   observer.observe(document.body, { childList: true, subtree: true });
-  interval = window.setInterval(tryHighlight, 200);
+  interval = window.setInterval(tryHighlight, 150);
   timeout = window.setTimeout(cleanup, 8000);
   window.setTimeout(tryHighlight, 50);
 }
@@ -275,17 +519,12 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     }
   }, [selectedIndex]);
 
-  // Navigate to the existing tab, then highlight its document without
-  // requiring any change to Books.tsx.
-const handleSelect = (item: SearchItem) => {
-  console.log("SEARCH RESULT CLICKED:", item.id);
-
-  startSearchHighlight(item);
-
-  navigate(item.path);
-
-  onClose();
-};
+  // Navigate to the target page & tab, and highlight the matching document/item
+  const handleSelect = (item: SearchItem) => {
+    onClose();
+    startSearchHighlight(item);
+    navigate(item.path);
+  };
 
   // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
