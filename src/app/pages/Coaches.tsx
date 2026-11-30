@@ -365,6 +365,7 @@ function DocRow({
 
   return (
     <div
+      className="doc-row"
       style={{
         display: "flex",
         alignItems: isMobile ? "flex-start" : "center",

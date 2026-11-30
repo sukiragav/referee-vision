@@ -643,6 +643,7 @@ function DocRow({
 
   return (
     <div
+      className="doc-row"
       style={{
         display: "flex",
         alignItems: isMobile ? "flex-start" : "center",
@@ -876,6 +877,7 @@ function CoverCard({ isMobile }: { isMobile: boolean }) {
       {showVideo && <VideoModal onClose={() => setShowVideo(false)} />}
 
       <div
+        className="cover-card"
         style={{
           background: T.white,
           border: `1px solid #E2E2E2`,
@@ -1376,6 +1378,7 @@ function GuideCard({
 
   return (
     <div
+      className="guide-card"
       onMouseEnter={h.onMouseEnter}
       onMouseLeave={h.onMouseLeave}
       onClick={handleClick}
@@ -1550,7 +1553,20 @@ function GuideCard({
 }
 
 function OnCourtOffCourtGuideContent({ isMobile }: { isMobile: boolean }) {
-  const [activeSubTab, setActiveSubTab] = useState<SubTab>("LIFE SKILLS");
+  const [searchParams] = useSearchParams();
+  const subParam = searchParams.get("subtab") || searchParams.get("sub");
+  const [activeSubTab, setActiveSubTab] = useState<SubTab>(() => {
+    if (subParam && SUB_TABS.includes(subParam.toUpperCase() as SubTab)) {
+      return subParam.toUpperCase() as SubTab;
+    }
+    return "LIFE SKILLS";
+  });
+
+  useEffect(() => {
+    if (subParam && SUB_TABS.includes(subParam.toUpperCase() as SubTab)) {
+      setActiveSubTab(subParam.toUpperCase() as SubTab);
+    }
+  }, [subParam]);
 
   return (
     <div>
