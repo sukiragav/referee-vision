@@ -165,7 +165,7 @@ createRoot(document.getElementById("root")!).render(
             path="/referees"
             element={
               <SeoPage
-                title="Basketball Referee Training, Mechanics & Rules | Referee Vision"
+                title="Referees | Referee Vision"
                 description="Master basketball officiating mechanics, protocols, signals, fitness tests, physical and mental training, FIBA licensing, and referee articles."
                 canonical={`${BASE_URL}/referees`}
               >
@@ -178,7 +178,7 @@ createRoot(document.getElementById("root")!).render(
             path="/books"
             element={
               <SeoPage
-                title="Basketball Referee Books, FIBA Manuals & Rules | Referee Vision"
+                title="Books | Referee Vision"
                 description="Download official FIBA 5x5, 3x3, and Wheelchair basketball rule books, BFI regulations, Level 1–3 referee courses, scoresheets, and equipment manuals."
                 canonical={`${BASE_URL}/books`}
               >
@@ -191,7 +191,7 @@ createRoot(document.getElementById("root")!).render(
             path="/videos"
             element={
               <SeoPage
-                title="Basketball Referee Training Videos | Referee Vision"
+                title="Videos | Referee Vision"
                 description="Watch visual explanations of FIBA basketball rules, court mechanics, foul call breakdowns, and real game situation analyses for referees."
                 canonical={`${BASE_URL}/videos`}
               >
@@ -204,7 +204,7 @@ createRoot(document.getElementById("root")!).render(
             path="/webinars"
             element={
               <SeoPage
-                title="Basketball Referee Webinars & Online Training | Referee Vision"
+                title=" Webinars | Referee Vision"
                 description="Watch webinars and watch recorded training clinics led by experienced FIBA and BFI referee instructors on rule updates and game management."
                 canonical={`${BASE_URL}/webinars`}
               >
@@ -217,7 +217,7 @@ createRoot(document.getElementById("root")!).render(
             path="/coaches"
             element={
               <SeoPage
-                title="Basketball Coaching Resources, Rules & Training | Referee Vision"
+                title="Coaches | Referee Vision"
                 description="Explore dedicated basketball coaching manuals, youth player drills, WABC and FIBA Europe resources, and officiating rule perspectives."
                 canonical={`${BASE_URL}/coaches`}
               >
@@ -230,7 +230,7 @@ createRoot(document.getElementById("root")!).render(
             path="/vault"
             element={
               <SeoPage
-                title="Basketball Referee Resources Vault | Referee Vision"
+                title="Vault | Referee Vision"
                 description="Browse the Referee Vision Vault—an archive of basketball magazines, historical officiating documents, and rare educational materials."
                 canonical={`${BASE_URL}/vault`}
               >
