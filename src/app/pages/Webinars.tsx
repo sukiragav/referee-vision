@@ -161,7 +161,7 @@ const WEBINAR_DATA: Record<Tab, WebinarItem[]> = {
     { title: "OABO THREE PERSON CLINIC - SESSION FOUR", action: "watch", link: "https://www.youtube.com/embed/ndhSiOIU_UI?autoplay=1", popup: true },
   ],
   "WOMEN IN OFFICIATING": [
-    { title: "BEYOND THE GAME: WHERE OFFICIATING CAN TAKE YOU (Nov 26, 2026)", presenter: "Irene Presenqui (ARG)", action: "watch", link: "https://library.fibairef.basketball/doc/dGVlOVM5d1JEMDhPMXdoUFJzTThhQT09?autoplay=1", popup: true },
+    { title: "BEYOND THE GAME: WHERE OFFICIATING CAN TAKE YOU (Nov 26, 2026)", presenter: "Irene Presenqui (ARG)", action: "watch", link: "https://youtu.be/QAvHbagrsYs?autoplay=1", popup: true },
     { title: "GETTING READY! WOMEN'S WORLD CUP QUALIFYNG TOURNAMENTS (Mar 5, 2026)", presenter: "Cisil Gungor (TUR)\nViola Gyorgyi (NOR)\nChantal Julien (FRA)\nMaripier Malo (CAN)", action: "watch", link: "https://library.fibairef.basketball/doc/dGVlOVM5d1JEMDhPMXdoUFJzTThhQT09?autoplay=1", popup: true },
     { title: "EFFECTIVE COMMUNICATION UNDER PRESSURE (Jan 29, 2026)", presenter: "Lauren Holtkamp-Sterling (USA)", action: "watch", link: "https://library.fibairef.basketball/doc/ZVM2bHdEa3ZQcDdYVjc3UFdJQWZrQT09?autoplay=1", popup: true },
     { title: "REACHING THE TOP (Different paths to the elite level) (Nov 24, 2025)", presenter: "Julirys Guzman (PUR)\nCisil Gungor (TUR)", action: "watch", link: "https://library.fibairef.basketball/images/documents/7c003b12a40ef3fc99c531860569db9c/WiO_Recording__REACHING_THE_TOP_S3.mp4?autoplay=1", popup: true },
