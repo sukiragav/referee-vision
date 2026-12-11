@@ -3436,6 +3436,12 @@ const [activeVideo, setActiveVideo] = useState<string | ActiveVideo | null>(null
           thumbnail="https://img.youtube.com/vi/AAEgC0QfmlY/0.jpg"
           onPlay={() => setActiveVideo("https://youtu.be/AAEgC0QfmlY")}
         />
+        <VideoThumb
+          index={4}
+          link="https://youtu.be/hGQIjjZXx8U"
+          thumbnail="https://img.youtube.com/vi/hGQIjjZXx8U/0.jpg"
+          onPlay={() => setActiveVideo("https://youtu.be/hGQIjjZXx8U")}
+        />
       </div>
 
 
