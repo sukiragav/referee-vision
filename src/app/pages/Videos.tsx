@@ -2613,7 +2613,7 @@ const [activeVideo, setActiveVideo] = useState<string | ActiveVideo | null>(null
               ? "repeat(2, 1fr)"
               : isTablet
                 ? "repeat(4, 1fr)"
-                : "repeat(8, 1fr)",
+                : "repeat(6, 1fr)",
             gap: 12,
             justifyContent: "center",
             maxWidth: 800,
@@ -5209,6 +5209,7 @@ const [activeVideo, setActiveVideo] = useState<string | ActiveVideo | null>(null
           thumbnail="https://img.youtube.com/vi/r2sXfFoKoQ4/0.jpg"
           onPlay={() => setActiveVideo("https://youtu.be/r2sXfFoKoQ4")}
         />
+     
       </div>
 
       {/* CRITERIA 2 */}
@@ -5272,6 +5273,12 @@ const [activeVideo, setActiveVideo] = useState<string | ActiveVideo | null>(null
           thumbnail="https://img.youtube.com/vi/jdPCTLnMv4o/0.jpg"
           onPlay={() => setActiveVideo("https://youtu.be/jdPCTLnMv4o")}
         />
+        <VideoThumb
+          index={3}
+          link="https://youtu.be/AvZ-Qgy3HP8"
+          thumbnail="https://img.youtube.com/vi/AvZ-Qgy3HP8/0.jpg"
+          onPlay={() => setActiveVideo("https://youtu.be/AvZ-Qgy3HP8")}
+        />  
       </div>
 
 
