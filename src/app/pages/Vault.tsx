@@ -292,6 +292,7 @@ const TOUGH_CALLS_DATA: Record<string, MatchdayEntry[]> = {
     { label: "WEEK 7", link: "https://www.championsleague.basketball/en/news/tough-calls-season-11-week-7" },
     { label: "GAMEDAY 5", link: "https://www.fiba.basketball/en/events/euroleague-women-26-27/news/euroleague-women-tough-calls-gameday-5" },
     { label: "GAMEDAY 6", link: "https://www.fiba.basketball/en/events/euroleague-women-26-27/news/euroleague-women-tough-calls-gameday-6" },
+    { label: "WEEK 8", link: "https://www.championsleague.basketball/en/news/tough-calls-season-11-week-8" },
 
   ]
 };
