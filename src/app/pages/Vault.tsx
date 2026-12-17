@@ -1035,6 +1035,7 @@ const RULEBOOKS_DATA: Record<RulebookSubTab, { title: string; link: string }[]> 
     { title: "MINI BASKETBALL SCORESHEET (Valid till 1st October 2022)", link: "https://drive.google.com/file/d/1IbXoMWWRTseTH3ynDtarnHiTsJF8MLTw/view?usp=sharing" },
     { title: "5X5 SCORESHEET (Valid as of 1st October 2020)", link: "https://drive.google.com/file/d/1KoCIO9u-X5ZVqVDJYqkYKbZPmkpNa47I/view?usp=sharing" },
     { title: "FIBA BASIC FITNESS TEST (Version 3.0)", link: "https://drive.google.com/file/d/1B_JECrXS0HuZRHyG62SvzxQLoBi8sAuY/view?usp=sharing" },
+    { title: "FIBA DSS", link: "https:www.refereevision.com/Digital Scoresheet Setup v1.0.1.27.exe" },       
     { title: "DIGITAL SCORESHEET USER MANUAL", link: "https://drive.google.com/file/d/1A4ThJZepDiYRONdU5fVOZANNYB6PpwQa/view?usp=sharing" },
     { title: "2024 - FIBA STATISTICIAN'S MANUAL", link: "https://www.refereevision.com/FIBA%20Statisticians'%20Manual%202024%201.0.pdf" },    
     { title: "2018 - FIBA STATISTICIAN'S MANUAL", link: "https://drive.google.com/file/d/1_bE2MAXNivT-PfTPRcrSAoxAgiCh804v/view?usp=sharing" },
@@ -1740,27 +1741,18 @@ function ToolsContent() {
       manualAvailable: true,
     },
     {
-      title: "FIBA DSS",
-      version: "1.1.0.6",
-      appLink: "https://bit.ly/FIBADSS",
-      manualLink: "https://sway.cloud.microsoft/Qd0iXwiQCV9h6fT8?ref=Link",
+      title: "FIBA Digital Scoresheet",
+      version: "8.58.0",
+      appLink: "https://s3.eu-west-1.amazonaws.com/playbyplay-collection-prod-installers/basketball/fiba/scoresheet/builds/8.58.0/FIBA.Scoresheet.Bundle.x64.8.58.0.exe",
+      manualLink: "https://helpdesk.geniussports.com/hc/en-gb/sections/20685951673244-FIBA-Digital-Scoresheet",
       appAvailable: true,
       manualAvailable: true,
       extraText: (
         <div style={{ marginTop: 12, fontSize: 13, color: TV.inactive, fontFamily: BARLOW, lineHeight: 1.5 }}>
-          A username and password provided through your national federation is required for downloading game data and rosters before a game.<br />
-          For training purposes the following login can be used:<br />
-          <span style={{ color: TV.orange, fontWeight: 700 }}>User: dsstraining2022</span> &nbsp; <span style={{ color: TV.orange, fontWeight: 700 }}>Password: dss2022</span>
+          A license key provided through your national federation is required for downloading game data and rosters before a game.<br />
+          For training purposes you can create a personal login and use the practice game in the test environment.<br />
         </div>
       ),
-    },
-    {
-      title: "DIGITAL SCORESHEET",
-      version: "1.0",
-      appLink: "PLACEHOLDER_app_link",
-      manualLink: "PLACEHOLDER_manual_link",
-      appAvailable: false,
-      manualAvailable: false,
     },
   ];
  const h = useHover();
