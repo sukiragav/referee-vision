@@ -314,6 +314,7 @@ const SCORESHEET_DOCS = [
   { label: "3X3 SCORESHEET - MODIFIED", version: "Valid", link: "https://www.refereevision.com/FIBA-3x3-Scoresheet_Modified.pdf" },
   { label: "SUB JUNIOR SCORESHEET (for TNBA)", version: "Valid", link: "https://www.refereevision.com/5X5_MiniBasketball_Scoresheet_2022.pdf" },
   { label: "YOUTH & JUNIOR SCORESHEET (for TNBA)", version: "Valid", link: "https://www.refereevision.com/Junior_Basketball_Scoresheet_2024.pdf" },
+  { label: "FIBA DIGITAL SCORESHEET", version: "Valid", link: "https://s3.eu-west-1.amazonaws.com/playbyplay-collection-prod-installers/basketball/fiba/scoresheet/builds/8.58.0/FIBA.Scoresheet.Bundle.x64.8.58.0.exe" },
 ];
 
 const EQUIPMENT_DOCS = [
