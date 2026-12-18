@@ -83,9 +83,9 @@ const MIC_D_UP_ITEMS = [
 
 // ─── Tough Calls data ─────────────────────────────────────────────────────────
 const TOUGH_CALLS_SEASONS = [
-  "2016-17", "2017-18", "2018-19", "2019-20", "2020-21",
-  "2021-22", "2022-23", "2023-24", "2024-25", "2025-26",
-  "2026-27"
+  "2026-27", "2025-26", "2024-25", "2023-24", "2022-23",
+  "2021-22", "2020-21", "2019-20", "2018-19", "2017-18",
+  "2016-17"
 ];
 
 type MatchdayEntry = { label: string; link: string };
@@ -699,7 +699,7 @@ function MatchdayBtn({ label, onClick }: { label: string; onClick: () => void })
 
 // ─── TOUGH CALLS ──────────────────────────────────────────────────────────────
 function ToughCallsContent() {
-  const [season, setSeason] = useState("2016-17");
+  const [season, setSeason] = useState("2026-27");
   const matchdays = TOUGH_CALLS_DATA[season] ?? [];
 
   return (
