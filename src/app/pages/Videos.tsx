@@ -3442,6 +3442,12 @@ const [activeVideo, setActiveVideo] = useState<string | ActiveVideo | null>(null
           thumbnail="https://img.youtube.com/vi/hGQIjjZXx8U/0.jpg"
           onPlay={() => setActiveVideo("https://youtu.be/hGQIjjZXx8U")}
         />
+        <VideoThumb
+          index={5}
+          link="https://youtu.be/UtfvO1bcgI8"
+          thumbnail="https://img.youtube.com/vi/UtfvO1bcgI8/0.jpg"
+          onPlay={() => setActiveVideo("https://youtu.be/UtfvO1bcgI8")}
+        />
       </div>
 
 
@@ -6950,6 +6956,7 @@ function TechnicalFoulContent({ isMobile, isTablet }: { isMobile: boolean; isTab
 const [activeVideo, setActiveVideo] = useState<string | ActiveVideo | null>(null);
 
   const fibaVideos = [
+    "https://youtu.be/3TALO9TNiMQ",
     "https://youtu.be/85V8oIpieD8",
     "https://youtu.be/Q3vvlBwrQEM",
     "https://youtu.be/WUShT2EL1qU",
