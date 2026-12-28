@@ -83,8 +83,8 @@ const FIVE_ON_FIVE_DOCS = [
   },
   {
     label: "OFFICIAL INTERPRETATIONS",
-    version: "Version 1.0 - Valid as of 1st October 2026",
-    link: "https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-interpretations-v1-0.pdf",
+    version: "Version 1.1 - Valid as of 1st January 2027",
+    link: "https://library.fibairef.basketball/images/documents/91905d4347e30ebd5ccd1fb7ede9a97c/FIBAOfficialInterpretations2026_v1_1_Jan2027__.pdf",
   },
   {
     label: "QUESTIONS AND ANSWERS",
