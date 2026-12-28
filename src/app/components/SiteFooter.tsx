@@ -1,6 +1,6 @@
 import { Youtube, Facebook, Instagram, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router';
-import logoImage from '../../imports/referee_vision_circle_logo.png';
+import logoImage from '../../imports/referee_vision_circle_logo_xmas.png';
 import basketballImage from '../../imports/basketball.jpg';
 import IndiaFlagBadge from './IndiaFlagBadge';
 

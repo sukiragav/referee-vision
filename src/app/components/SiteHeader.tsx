@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Youtube, Facebook, Instagram, MessageCircle, Search } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
-import logoImage from '../../imports/referee_vision_circle_logo.png';
+import logoImage from '../../imports/referee_vision_circle_logo_xmas.png';
 import basketballImage from '../../imports/basketball.jpg';
 import SearchModal from './SearchModal';
 import IndiaFlagBadge from './IndiaFlagBadge';
