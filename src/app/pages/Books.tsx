@@ -200,7 +200,7 @@ const THREE_ON_THREE_DOCS = [
   },
   {
     label: "FIBA 3x3 STATISTICIANS' MANUAL",
-    version: "Valid as of 1st April 2025",
+    version: "Valid as of 1st January 2027",
     link: "https://fiba3x3.com/docs/FIBA-3x3-Statisticians-Manual.pdf",
   },
   {
