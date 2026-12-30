@@ -6955,8 +6955,12 @@ function TechnicalFoulContent({ isMobile, isTablet }: { isMobile: boolean; isTab
 
 const [activeVideo, setActiveVideo] = useState<string | ActiveVideo | null>(null);
 
-  const fibaVideos = [
+  const category2Videos = [
     "https://youtu.be/3TALO9TNiMQ",
+    "https://youtu.be/2O2qFylNvlM",
+  ];
+
+  const category1Videos = [
     "https://youtu.be/85V8oIpieD8",
     "https://youtu.be/Q3vvlBwrQEM",
     "https://youtu.be/WUShT2EL1qU",
@@ -7110,10 +7114,24 @@ const [activeVideo, setActiveVideo] = useState<string | ActiveVideo | null>(null
         </div>
       </div>
 
-      {/* FIBA EDUCATIONAL VIDEOS */}
-      <CylinderSectionHeader label="FIBA EDUCATIONAL VIDEOS" />
+      {/* CATEGORY 1 VIDEOS */}
+      <CylinderSectionHeader label="CATEGORY 1" />
       <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap", marginBottom: 20 }}>
-        {fibaVideos.map((link, i) => (
+        {category1Videos.map((link, i) => (
+          <VideoThumb
+            key={i}
+            index={i}
+            link={link}
+            thumbnail={`https://img.youtube.com/vi/${link.split("/").pop()}/0.jpg`}
+            onPlay={() => setActiveVideo(link)}
+          />
+        ))}
+      </div>
+
+      {/* CATEGORY 2 VIDEOS */}
+      <CylinderSectionHeader label="CATEGORY 2" />
+      <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap", marginBottom: 20 }}>
+        {category2Videos.map((link, i) => (
           <VideoThumb
             key={i}
             index={i}
